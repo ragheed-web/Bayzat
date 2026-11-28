@@ -1,0 +1,2446 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayzat Proposal Portal</title>
+<meta name="description" content="">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Bayzat">
+<link rel="icon" type="image/png" href="bayzat-logo-purple.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#9647FF; --purple-600:#7839CC; --deep:#3C1C66; --ink:#180D26; --muted:#6B5C80;
+  --bg:#FAF8FB; --tint:#F5EDFF; --line:#ECE6F3; --white:#fff; --pink:#E8388F; --orange:#FF9B14; --green:#1F9D55;
+  --radius:18px; --shadow:0 10px 30px -12px rgba(60,28,102,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+html[lang=ar] *{letter-spacing:0!important}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);background:var(--tint);padding:6px 12px;border-radius:999px}
+h2.title{font-size:clamp(28px,3.4vw,40px);line-height:1.15;font-weight:800;margin:14px 0 12px;letter-spacing:-.01em}
+html[lang=ar] h2.title{line-height:1.35}
+p.lead{color:var(--muted);font-size:17px;max-width:720px}
+section{padding:96px 0}
+.center{text-align:center}.center p.lead{margin:0 auto}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(250,248,251,.82);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img.bz{height:20px}.brand img.ap{height:34px;max-width:140px;object-fit:contain}
+.brand .x{color:#B9A9CF;font-weight:600}
+.apfallback{font-weight:800;color:var(--deep);font-size:18px;white-space:nowrap}
+.nav nav{display:flex;gap:22px;margin-inline-start:auto}
+.nav nav a{text-decoration:none;font-size:14px;font-weight:600;color:var(--muted)}
+.nav nav a:hover{color:var(--purple)}
+.langbtn{all:unset;cursor:pointer;font-size:14px;font-weight:700;color:var(--purple-600);padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;white-space:nowrap}
+.langbtn:hover{border-color:var(--purple)}
+.langbtn:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.nav .langbtn{margin-inline-start:0}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;border-radius:999px;padding:13px 22px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--purple);color:#fff;box-shadow:0 8px 20px -8px rgba(150,71,255,.7)}
+.btn-primary:hover{background:var(--purple-600)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-sm{padding:9px 16px;font-size:14px}
+.btn-outline{background:#fff;color:var(--purple);border:1.5px solid var(--purple)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:150px 0 90px;background:radial-gradient(1200px 600px at 85% 10%,rgba(232,56,143,.35),transparent 60%),radial-gradient(900px 600px at 0% 100%,rgba(150,71,255,.55),transparent 60%),linear-gradient(140deg,#1E0B3A 0%,#3C1C66 45%,#6A2FD0 100%)}
+.hero .grid{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center}
+.hero .eyebrow{background:rgba(255,255,255,.12);color:#fff}
+.hero h1{font-size:clamp(40px,5.6vw,66px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:18px 0 8px}
+html[lang=ar] .hero h1{line-height:1.25}
+.hero .kicker{font-size:clamp(20px,2.2vw,28px);font-weight:700;color:#E7D6FF;margin-bottom:18px;letter-spacing:-.005em}
+.hero h1 span{background:linear-gradient(90deg,#fff,#E7D6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:18px;color:rgba(255,255,255,.82);max-width:560px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 34px}
+.hero .shot{position:relative}
+.hero .shot img{filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
+.star{position:absolute;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+.stat{position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px}
+.stat b{display:block;font-size:26px;font-weight:800}
+.stat span{font-size:13px;color:rgba(255,255,255,.75)}
+.stat b,.fact b,.secgrid b{unicode-bidi:plaintext}
+[dir=rtl] .stat b,[dir=rtl] .fact b,[dir=rtl] .secgrid b{text-align:right}
+.stat .live{position:absolute;top:16px;inset-inline-end:16px;width:9px;height:9px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:livepulse 2s ease-out infinite}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+
+/* toc */
+.toc{max-width:600px;margin-top:6px}
+.toc-h{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:6px}
+.toc ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:32px;border-top:1px solid rgba(255,255,255,.14)}
+.toc li{border-bottom:1px solid rgba(255,255,255,.14)}
+.toc a{display:flex;align-items:center;gap:12px;padding:9px 2px;text-decoration:none;color:rgba(255,255,255,.88);font-size:14px;font-weight:600}
+.toc .no{font-size:11.5px;font-weight:700;color:#C9A8FF;font-variant-numeric:tabular-nums;width:18px}
+.toc .lb{flex:1}
+.toc .ar{opacity:0;transform:translateX(-6px);transition:opacity .15s,transform .15s;color:#fff}
+[dir=rtl] .toc .ar{transform:translateX(6px)}
+.toc a:hover,.toc a:focus-visible{color:#fff;outline:none}
+.toc a:hover .ar,.toc a:focus-visible .ar{opacity:1;transform:none}
+.toc a:focus-visible .lb{text-decoration:underline}
+
+/* partnership */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.pcard header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px}
+.pcard header img{height:26px}.pcard header img.ap{height:46px;max-width:180px;object-fit:contain}
+.pcard h3{font-size:22px;font-weight:800;margin-bottom:6px}
+.pcard p{color:var(--muted);font-size:15px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.fact{background:var(--bg);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font-size:15px}.fact span{font-size:12.5px;color:var(--muted)}
+
+/* requirements */
+.reqs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.req{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+.req:hover{border-color:var(--purple);transform:translateY(-2px)}
+.req .n{font-size:12px;font-weight:800;color:var(--purple)}
+.req h3{font-size:16px;line-height:1.3}
+.req p{font-size:13.5px;color:var(--muted)}
+.tag{align-self:flex-start;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:8px;line-height:1.4;background:#E7F7EE;color:#137443}
+.tag.opt{background:#FFF3E0;color:#9A5A00}.tag.soon{background:var(--tint);color:var(--purple-600)}
+
+/* tour */
+.tour{display:grid;grid-template-columns:280px 1fr;gap:28px;margin-top:44px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:8px;position:sticky;top:96px}
+.tab{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;font-weight:700;font-size:15px;color:var(--muted);border:1px solid transparent}
+.tab .ic{width:34px;height:34px;border-radius:10px;background:var(--tint);display:grid;place-items:center;color:var(--purple);font-size:16px;flex:none}
+.tab[aria-selected=true]{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+.tab[aria-selected=true] .ic{background:var(--purple);color:#fff}
+.tab:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.tab small{display:block;font-size:11px;font-weight:700;color:var(--orange);letter-spacing:.04em}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+.panel[hidden]{display:none}
+.panel h3{font-size:24px;font-weight:800;margin-bottom:8px}
+.panel>p{color:var(--muted);margin-bottom:18px}
+.panel ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-bottom:22px}
+.panel li{position:relative;padding-inline-start:22px;font-size:14.5px}
+.panel li:before{content:"";position:absolute;inset-inline-start:0;top:7px;width:10px;height:10px;border-radius:3px;background:var(--purple);transform:rotate(45deg)}
+.shots{display:grid;gap:14px;background:linear-gradient(160deg,var(--tint),#fff);border-radius:16px;padding:18px}
+.shots.two{grid-template-columns:1fr 1fr;align-items:center}
+.shots img{border-radius:10px;margin:0 auto}
+.fadein{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* integrations */
+.gov{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.gov .card{padding:24px;display:flex;gap:16px;align-items:flex-start}
+.gov .logo{flex:none;width:60px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:11px;color:#fff;background:linear-gradient(135deg,var(--purple),var(--deep));font-family:"Plus Jakarta Sans",sans-serif}
+.gov h3{font-size:17px}.gov p{font-size:13.5px;color:var(--muted);margin:4px 0 8px}
+
+/* bundles */
+.bundles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;align-items:stretch}
+.bundle{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.bundle h3{font-size:22px}.bundle p{color:var(--muted);font-size:14.5px}
+.bundle.sel{border:2px solid var(--purple);box-shadow:0 20px 40px -18px rgba(150,71,255,.55);position:relative;background:linear-gradient(180deg,#fff,var(--tint))}
+.bundle.sel .badge{position:absolute;top:-13px;inset-inline-start:28px;background:var(--purple);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+.tblwrap{overflow-x:auto}
+.cmpcard{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+.cmphead{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap;margin-bottom:20px}
+.cmphead h3{font-size:22px;margin:10px 0 4px}.cmphead p{color:var(--muted);font-size:14.5px;max-width:620px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted)}
+.legend i,.ctbl i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:800}
+i.ok{background:#E7F7EE;color:var(--green)} i.na{background:#F3F0F7;color:#B5A9C6}
+.ctbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;min-width:560px}
+.ctbl th,.ctbl td{padding:11px 16px;text-align:center;border-bottom:1px solid var(--line)}
+.ctbl th:first-child,.ctbl td:first-child{text-align:start;position:sticky;inset-inline-start:0;background:#fff;z-index:1}
+.ctbl thead th{vertical-align:bottom;padding-top:18px;border-bottom:2px solid var(--line)}
+.ctbl thead b{display:block;font-size:16px}.ctbl thead small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.ctbl .sel{background:var(--tint)}
+.ctbl thead th.sel{border-radius:14px 14px 0 0;border-bottom-color:var(--purple)}
+.ctbl .pick{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--purple);color:#fff;padding:3px 9px;border-radius:999px;margin-bottom:6px}
+.ctbl tr.grp td{background:var(--bg);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--deep);padding:9px 16px}
+.ctbl tr.grp td.sel{background:#EEE2FF}
+.ctbl tbody tr:not(.grp):hover td{background:#FCFAFE}.ctbl tbody tr:not(.grp):hover td.sel{background:#EFE3FF}
+.ctbl tbody tr:last-child td{border-bottom:0}
+.cmpdrop{margin-top:26px}
+.cmpdrop>summary{list-style:none;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;font-weight:700;color:var(--purple);padding:12px 18px;border-radius:999px;background:#fff;border:1.5px solid var(--purple);width:max-content;margin:0 auto}
+.cmpdrop>summary::-webkit-details-marker{display:none}
+.cmpdrop>summary:after{content:"";width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.cmpdrop[open]>summary:after{transform:rotate(-135deg) translateY(-2px)}
+.cmpdrop>summary:hover,.cmpdrop>summary:focus-visible{background:var(--tint);outline:none}
+.cmpdrop[open] .cmpcard{animation:fade .3s ease}
+
+/* documents */
+.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.pkg{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.pkg header{padding:22px 24px;background:linear-gradient(135deg,var(--deep),var(--purple));color:#fff}
+.pkg header h3{font-size:20px}
+.pkg header span{font-size:13px;opacity:.85}
+.doc{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.doc:last-child{border-bottom:0}
+.doc .ico{flex:none;width:38px;height:44px;border-radius:8px;background:var(--tint);color:var(--purple);font-weight:800;font-size:10px;display:grid;place-items:center;font-family:"Plus Jakarta Sans",sans-serif}
+.doc .t{flex:1;min-width:0}
+.doc .t b{display:block;font-size:14px;line-height:1.3}
+.doc .t span{font-size:12.5px;color:var(--muted)}
+.doc .acts{display:flex;gap:6px;width:100%;justify-content:flex-start;padding-inline-start:50px}
+.doc .acts a{font-size:12.5px;font-weight:700;text-decoration:none;padding:7px 11px;border-radius:999px;background:var(--tint);color:var(--purple-600)}
+.doc .acts a.dl{background:var(--purple);color:#fff}
+.askB{margin-top:auto;border-top:1px solid var(--line);padding:16px 20px;display:flex;align-items:center;gap:12px;color:var(--purple)}
+.askB .ic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--tint);display:grid;place-items:center}
+.askB p{font-size:13.5px;color:var(--muted);line-height:1.45}.askB p b{display:block;color:var(--ink);font-size:14px}
+.askB a{font-weight:700;color:var(--purple);text-decoration:none;font-size:13.5px}.askB a:hover{text-decoration:underline}
+.lockline{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--purple-600);background:var(--tint);padding:7px 14px;border-radius:999px}
+
+/* roadmap */
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.stage h3{font-size:19px;margin-bottom:4px}.stage>p{color:var(--muted);font-size:14px;margin-bottom:18px}
+.steps{position:relative;display:flex;flex-direction:column;gap:14px}
+.steps:before{content:"";position:absolute;inset-inline-start:17px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--purple),var(--pink))}
+.step{position:relative;display:flex;gap:16px;align-items:flex-start}
+.step .dot{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid var(--purple);display:grid;place-items:center;font-weight:800;color:var(--purple);font-size:14px;z-index:1}
+.step .body{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.step .body b{font-size:15px}
+.step .body p{font-size:13.5px;color:var(--muted)}
+.step .dur{float:right;font-size:12px;font-weight:800;color:var(--purple-600);background:var(--tint);padding:3px 10px;border-radius:999px;margin-left:8px}
+[dir=rtl] .step .dur{float:left;margin-left:0;margin-right:8px}
+.journey{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.journey span{font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.journey em{font-style:normal;color:var(--purple);font-weight:800}
+.note{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
+
+/* security */
+.sec{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.secgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.secgrid div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.secgrid b{display:block;font-size:15px}.secgrid span{font-size:13px;color:var(--muted)}
+.hosted{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-weight:700;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px}
+
+/* support */
+.support{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.support .card{padding:22px}
+.support h3{font-size:16px;margin-bottom:6px}.support p{font-size:13.5px;color:var(--muted)}
+
+/* cta */
+.cta{background:linear-gradient(135deg,#1E0B3A,#3C1C66 50%,#7839CC);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(28px,3.2vw,38px);line-height:1.15;font-weight:800;margin:14px 0 12px}
+.cta p{color:rgba(255,255,255,.8)}
+.contact{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:24px}
+.contact b{font-size:18px;display:block}.contact span{font-size:13.5px;color:rgba(255,255,255,.75)}
+.contact a{display:block;color:#fff;text-decoration:none;font-weight:600;margin-top:10px;font-size:15px}
+.contact a[href^="tel:"]{direction:ltr;unicode-bidi:embed;text-align:start}
+
+/* footer */
+footer{background:var(--ink);color:rgba(255,255,255,.75);padding:64px 0 28px;margin-top:96px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+footer img{height:22px;margin-bottom:14px}
+footer a{color:#fff}
+footer dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+footer dt{color:rgba(255,255,255,.55)}footer dd{color:#fff}
+footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px}
+footer .bottom b{color:#fff;letter-spacing:.08em}
+
+/* password dialog */
+dialog.pw{margin:auto;border:0;border-radius:22px;padding:0;width:min(420px,calc(100vw - 32px));box-shadow:0 30px 80px -20px rgba(24,13,38,.55);color:var(--ink)}
+dialog.pw::backdrop{background:rgba(24,13,38,.55);backdrop-filter:blur(3px)}
+.pw .ph{padding:22px 24px;background:linear-gradient(135deg,var(--deep),var(--purple));color:#fff;display:flex;gap:14px;align-items:center}
+.pw .ph .ic{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.15);display:grid;place-items:center}
+.pw .ph h3{font-size:18px}.pw .ph p{font-size:13px;color:rgba(255,255,255,.88);margin-top:2px}
+.pw form{padding:20px 24px 24px;display:flex;flex-direction:column;gap:12px}
+.pw label{font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:6px}
+.pw input{font:inherit;font-size:15px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px}
+.pw input:focus{outline:none;border-color:var(--purple)}
+.pw input.bad{border-color:#D14343}
+.pw .err{font-size:13px;color:#A12A2A;min-height:18px}
+.pw .row{display:flex;gap:10px;justify-content:flex-end}
+.pw .cancel{font:inherit;font-weight:700;background:none;border:0;color:var(--muted);cursor:pointer;padding:10px 14px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.fadein{animation:none}.stat .live{animation:none}}
+
+/* responsive */
+@media (max-width:1020px){
+  .nav nav{display:none}
+  .nav .langbtn{margin-inline-start:auto}
+  .hero .grid,.pair,.sec,.cta,.stages{grid-template-columns:1fr}
+  .reqs{grid-template-columns:1fr 1fr}
+  .tour{grid-template-columns:1fr}
+  .tabs{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .tab{white-space:nowrap}
+  .gov,.bundles,.pkgs{grid-template-columns:1fr}
+  .support{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .cmpcard{padding:18px}
+  section{padding:68px 0}
+  .wrap{padding:0 16px}
+  .hero{padding:120px 0 64px}
+  .stats{grid-template-columns:1fr 1fr}
+  .reqs,.support,.facts,.secgrid{grid-template-columns:1fr}
+  .panel{padding:20px}.panel ul{grid-template-columns:1fr}
+  .shots.two{grid-template-columns:1fr}
+  .cta{padding:32px 22px}
+  .brand img.ap{height:28px}.nav .btn{display:none}
+  .toc ol{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<dialog class="pw" id="pwDialog" aria-labelledby="pwTitle">
+  <div class="ph"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><h3 id="pwTitle"></h3><p id="pwSub"></p></div></div>
+  <form id="pwForm" novalidate>
+    <label><span id="pwLabel"></span><input type="password" id="pwInput" autocomplete="off" required></label>
+    <div class="err" id="pwErr" role="alert"></div>
+    <div class="row"><button type="button" class="cancel" id="pwCancel"></button><button type="submit" class="btn btn-primary btn-sm" id="pwSubmit"></button></div>
+  </form>
+</dialog>
+
+<!-- Proposal data. Generated by build.py / builder.html from template/defaults.json + clients/<slug>/config.json -->
+<script id="proposal-config" type="application/json">{
+ "meta": {
+  "default_lang": "en",
+  "submitted": {
+   "en": "November 2026",
+   "ar": "نوفمبر 2026"
+  },
+  "title": {
+   "en": "Bayzat Proposal Portal | {client} – Cloud HR & Payroll",
+   "ar": "بوابة عرض بيزات | {client} – الموارد البشرية والرواتب السحابية"
+  },
+  "description": {
+   "en": "Bayzat's proposal portal for {client}: cloud HR, payroll, attendance and government integrations.",
+   "ar": "بوابة عرض بيزات لـ {client}: الموارد البشرية والرواتب والحضور والتكاملات الحكومية."
+  }
+ },
+ "ui": {
+  "nav": {
+   "partnership": {
+    "en": "Overview",
+    "ar": "نظرة عامة"
+   },
+   "requirements": {
+    "en": "Requirements",
+    "ar": "المتطلبات"
+   },
+   "platform": {
+    "en": "Platform",
+    "ar": "المنصة"
+   },
+   "documents": {
+    "en": "Documents",
+    "ar": "المستندات"
+   },
+   "implementation": {
+    "en": "Implementation",
+    "ar": "التطبيق"
+   },
+   "security": {
+    "en": "Security",
+    "ar": "الأمان"
+   }
+  },
+  "book_demo": {
+   "en": "Book a demo",
+   "ar": "احجز عرضاً توضيحياً"
+  },
+  "book_meeting": {
+   "en": "Book an online meeting",
+   "ar": "احجز اجتماعاً عبر الإنترنت"
+  },
+  "view_docs": {
+   "en": "View proposal documents",
+   "ar": "استعرض مستندات العرض"
+  },
+  "contents": {
+   "en": "Contents",
+   "ar": "المحتويات"
+  },
+  "lang_switch": {
+   "en": "العربية",
+   "ar": "English"
+  },
+  "open": {
+   "en": "Open",
+   "ar": "فتح"
+  },
+  "download": {
+   "en": "Download",
+   "ar": "تحميل"
+  },
+  "included": {
+   "en": "Included",
+   "ar": "مشمول"
+  },
+  "not_included": {
+   "en": "Not included",
+   "ar": "غير مشمول"
+  },
+  "feature": {
+   "en": "Feature",
+   "ar": "الميزة"
+  },
+  "features_count": {
+   "en": "{n} of {total} features",
+   "ar": "{n} من {total} ميزة"
+  },
+  "see_comparison": {
+   "en": "See the full feature comparison",
+   "ar": "اعرض مقارنة المزايا كاملة"
+  },
+  "recommended_for": {
+   "en": "Recommended for {client}",
+   "ar": "الموصى بها لـ {client}"
+  },
+  "your_partner": {
+   "en": "Your HR partner",
+   "ar": "شريكك في الموارد البشرية"
+  },
+  "our_client": {
+   "en": "Our client",
+   "ar": "عميلنا"
+  },
+  "optional_module": {
+   "en": "OPTIONAL MODULE",
+   "ar": "وحدة اختيارية"
+  },
+  "pw_lock": {
+   "en": "Password protected. Use the password shared in Bayzat's email.",
+   "ar": "محمية بكلمة مرور. استخدم كلمة المرور المرسلة في بريد بيزات."
+  },
+  "pw_title": {
+   "en": "Enter the access password",
+   "ar": "أدخل كلمة مرور الدخول"
+  },
+  "pw_sub": {
+   "en": "Shared with {client} in Bayzat's email.",
+   "ar": "تمت مشاركتها مع {client} في بريد بيزات."
+  },
+  "pw_label": {
+   "en": "Password",
+   "ar": "كلمة المرور"
+  },
+  "pw_cancel": {
+   "en": "Cancel",
+   "ar": "إلغاء"
+  },
+  "pw_unlock": {
+   "en": "Unlock documents",
+   "ar": "فتح المستندات"
+  },
+  "pw_wrong": {
+   "en": "Incorrect password. Please check Bayzat's email and try again.",
+   "ar": "كلمة المرور غير صحيحة. راجع بريد بيزات وحاول مرة أخرى."
+  },
+  "ask_title": {
+   "en": "Questions on pricing?",
+   "ar": "لديك أسئلة عن الأسعار؟"
+  },
+  "ask_text": {
+   "en": "We'll walk you through every option in a live demo.",
+   "ar": "سنشرح لك كل الخيارات في عرض توضيحي مباشر."
+  },
+  "ask_link": {
+   "en": "Book a meeting →",
+   "ar": "احجز اجتماعاً ←"
+  },
+  "next_step": {
+   "en": "Next step",
+   "ar": "الخطوة التالية"
+  },
+  "prepared_for": {
+   "en": "Prepared for",
+   "ar": "أُعد لـ"
+  },
+  "proposal_info": {
+   "en": "Proposal information",
+   "ar": "معلومات العرض"
+  },
+  "scope": {
+   "en": "Scope",
+   "ar": "النطاق"
+  },
+  "bundle": {
+   "en": "Bundle",
+   "ar": "الباقة"
+  },
+  "submitted": {
+   "en": "Submitted",
+   "ar": "تاريخ التقديم"
+  },
+  "rights": {
+   "en": "© 2026 Bayzat. All rights reserved. Confidential proposal.",
+   "ar": "© 2026 بيزات. جميع الحقوق محفوظة. عرض سري."
+  },
+  "prepared_exclusively": {
+   "en": "PREPARED EXCLUSIVELY FOR {client}",
+   "ar": "أُعد حصرياً لـ {client}"
+  },
+  "bayzat_about_footer": {
+   "en": "The work life platform for HR, payroll and benefits, trusted by 4,000+ companies across Saudi Arabia and the UAE.",
+   "ar": "منصة الحياة العملية للموارد البشرية والرواتب والمزايا، تثق بها أكثر من 4,000 شركة في السعودية والإمارات."
+  },
+  "bayzat_name": {
+   "en": "Bayzat",
+   "ar": "بيزات"
+  }
+ },
+ "toc": [
+  {
+   "id": "partnership",
+   "label": {
+    "en": "Overview",
+    "ar": "نظرة عامة"
+   }
+  },
+  {
+   "id": "requirements",
+   "label": {
+    "en": "{client} Requirements",
+    "ar": "متطلبات {client}"
+   }
+  },
+  {
+   "id": "platform",
+   "label": {
+    "en": "Platform tour",
+    "ar": "جولة في المنصة"
+   }
+  },
+  {
+   "id": "integrations",
+   "label": {
+    "en": "Government integrations",
+    "ar": "التكاملات الحكومية"
+   }
+  },
+  {
+   "id": "bundle",
+   "label": {
+    "en": "Bundles",
+    "ar": "الباقات"
+   }
+  },
+  {
+   "id": "documents",
+   "label": {
+    "en": "Proposal documents",
+    "ar": "مستندات العرض"
+   }
+  },
+  {
+   "id": "implementation",
+   "label": {
+    "en": "Implementation process",
+    "ar": "مراحل التطبيق"
+   }
+  },
+  {
+   "id": "security",
+   "label": {
+    "en": "Hosting & security",
+    "ar": "الاستضافة والأمان"
+   }
+  },
+  {
+   "id": "support",
+   "label": {
+    "en": "Support",
+    "ar": "الدعم"
+   }
+  },
+  {
+   "id": "contact",
+   "label": {
+    "en": "Book a demo",
+    "ar": "احجز عرضاً توضيحياً"
+   }
+  }
+ ],
+ "hero": {
+  "image": "app.webp",
+  "kicker": {
+   "en": "Bayzat proposal for Tabuk Steel",
+   "ar": "عرض بيزات لتبوك ستيل"
+  },
+  "sub": {
+   "en": "Bayzat's technical and commercial proposal for Tabuk Steel: employee requests and forms, attendance and payroll reports, a personal dashboard for every employee, strong security and Saudi government integrations, all in Arabic and English.",
+   "ar": "العرض الفني والمالي من بيزات لتبوك ستيل: طلبات ونماذج الموظفين، وتقارير الحضور والرواتب، ولوحة معلومات شخصية لكل موظف، مع أمان عالٍ وتكامل مع الجهات الحكومية السعودية، وكل ذلك بالعربية والإنجليزية."
+  },
+  "stats": [
+   {
+    "b": "4,000+",
+    "s": {
+     "en": "companies on Bayzat",
+     "ar": "شركة تستخدم بيزات"
+    }
+   },
+   {
+    "b": "ISO 27001:2022",
+    "s": {
+     "en": "certified, verified by AssuranceLab",
+     "ar": "معتمدة ومُتحقق منها من AssuranceLab"
+    }
+   },
+   {
+    "b": "SOC 2 Type II",
+    "s": {
+     "en": "independently audited",
+     "ar": "مدققة بشكل مستقل"
+    }
+   },
+   {
+    "b": "Google Cloud",
+    "s": {
+     "en": "hosted in Dammam, KSA",
+     "ar": "مستضافة في الدمام، السعودية"
+    }
+   }
+  ]
+ },
+ "partnership": {
+  "eyebrow": {
+   "en": "Partnership overview",
+   "ar": "نظرة على الشراكة"
+  },
+  "title": {
+   "en": "One platform for every {client} employee",
+   "ar": "منصة واحدة لكل موظف في {client}"
+  },
+  "lead": {
+   "en": "One record per employee, every request routed to the right department, in Arabic and English.",
+   "ar": "سجل واحد لكل موظف، وكل طلب يصل للقسم المعني، بالعربية والإنجليزية."
+  },
+  "bayzat_about": {
+   "en": "The work life platform for HR, payroll and benefits in Saudi Arabia and the UAE. Saudi compliance is built into every payroll run, with a Customer Success team based in the Kingdom and regional leadership in Riyadh.",
+   "ar": "منصة الحياة العملية للموارد البشرية والرواتب والمزايا في السعودية والإمارات. الامتثال للأنظمة السعودية مدمج في كل مسير رواتب، مع فريق نجاح عملاء داخل المملكة وقيادة إقليمية في الرياض."
+  },
+  "bayzat_facts": [
+   {
+    "b": {
+     "en": "ISO 27001 & SOC 2",
+     "ar": "ISO 27001 و SOC 2"
+    },
+    "s": {
+     "en": "Independently verified security",
+     "ar": "أمان مُتحقق منه بشكل مستقل"
+    }
+   },
+   {
+    "b": {
+     "en": "4,000+ companies",
+     "ar": "+4,000 شركة"
+    },
+    "s": {
+     "en": "Across KSA and the GCC",
+     "ar": "في السعودية والخليج"
+    }
+   },
+   {
+    "b": {
+     "en": "Arabic & English",
+     "ar": "عربي وإنجليزي"
+    },
+    "s": {
+     "en": "Full interface in both",
+     "ar": "واجهة كاملة باللغتين"
+    }
+   },
+   {
+    "b": {
+     "en": "KSA team",
+     "ar": "فريق في السعودية"
+    },
+    "s": {
+     "en": "Implementation and success",
+     "ar": "للتطبيق ونجاح العملاء"
+    }
+   }
+  ]
+ },
+ "client": {
+  "short": {
+   "en": "Tabuk Steel",
+   "ar": "تبوك ستيل"
+  },
+  "name": {
+   "en": "Tabuk Steel",
+   "ar": "تبوك ستيل"
+  },
+  "logo": "tabuk-steel-logo.png",
+  "website": "",
+  "about": {
+   "en": "Tabuk Steel is looking for one platform for HR, attendance and payroll, in Arabic and English, connected to the Saudi government platforms.",
+   "ar": "تبحث تبوك ستيل عن منصة واحدة للموارد البشرية والحضور والرواتب، بالعربية والإنجليزية، ومرتبطة بالمنصات الحكومية السعودية."
+  },
+  "facts": [
+   {
+    "b": "137",
+    "s": {
+     "en": "Employees",
+     "ar": "موظف"
+    }
+   },
+   {
+    "b": {
+     "en": "Arabic + English",
+     "ar": "عربي + إنجليزي"
+    },
+    "s": {
+     "en": "Every form, report and notification",
+     "ar": "كل النماذج والتقارير والإشعارات"
+    }
+   },
+   {
+    "b": {
+     "en": "GOSI · Mudad · Muqeem",
+     "ar": "التأمينات · مُدد · مقيم"
+    },
+    "s": {
+     "en": "Live government integrations",
+     "ar": "تكاملات حكومية مباشرة"
+    }
+   },
+   {
+    "b": "ISO 27001 · SOC 2",
+    "s": {
+     "en": "Hosted in Dammam, KSA",
+     "ar": "مستضافة في الدمام بالسعودية"
+    }
+   }
+  ]
+ },
+ "requirements": {
+  "eyebrow": {
+   "en": "{client} Requirements",
+   "ar": "متطلبات {client}"
+  },
+  "title": {
+   "en": "What Tabuk Steel asked for, and how Bayzat delivers",
+   "ar": "ما طلبته تبوك ستيل وكيف تلبيه بيزات"
+  },
+  "lead": {
+   "en": "The requirements raised by Tabuk Steel's team, and how Bayzat meets each. \"Included\" is part of the {bundle} bundle; \"To scope\" items we will finalise together.",
+   "ar": "المتطلبات التي طرحها فريق تبوك ستيل وكيف تلبيها بيزات. \"مشمول\" يعني ضمن باقة {bundle}، وبنود \"يُحدد نطاقه\" نتفق عليها معاً."
+  },
+  "items": [
+   {
+    "title": {
+     "en": "Flight ticket requests routed to Procurement",
+     "ar": "طلبات حجز تذاكر الطيران موجهة إلى المشتريات"
+    },
+    "desc": {
+     "en": "Employees request a round-trip, one-way or return-only ticket from the app. The request goes to Procurement for booking, with approvals and live status.",
+     "ar": "يطلب الموظف تذكرة ذهاب وعودة أو ذهاباً فقط أو عودة فقط من التطبيق، ويصل الطلب إلى قسم المشتريات للحجز، مع الموافقات وحالة الطلب لحظياً."
+    },
+    "tag": {
+     "en": "Included",
+     "ar": "مشمول"
+    },
+    "tag_type": "ok"
+   },
+   {
+    "title": {
+     "en": "Iqama, exit and re-entry fee requests to Finance",
+     "ar": "طلبات سداد رسوم الإقامة والخروج والعودة إلى المالية"
+    },
+    "desc": {
+     "en": "Request types for iqama renewal, exit and re-entry visas and their extension, routed to Finance for payment. Muqeem is integrated for the iqama procedures.",
+     "ar": "أنواع طلبات لتجديد الإقامة وتأشيرات الخروج والعودة وتمديدها، تُوجَّه إلى قسم المالية للسداد، مع التكامل مع مقيم لإجراءات الإقامات."
+    },
+    "tag": {
+     "en": "Included",
+     "ar": "مشمول"
+    },
+    "tag_type": "ok"
+   },
+   {
+    "title": {
+     "en": "Medical insurance and sick leave with Sehhaty",
+     "ar": "التأمين الطبي والإجازات المرضية مع صحتي"
+    },
+    "desc": {
+     "en": "Sick leave and medical insurance details are managed in Bayzat. Linking them with the Sehhaty platform is scoped with Bayzat's product team before go-live.",
+     "ar": "تُدار الإجازات المرضية وبيانات التأمين الطبي داخل بيزات. أما ربطها بمنصة صحتي فيُحدد نطاقه مع فريق المنتج في بيزات قبل التشغيل."
+    },
+    "tag": {
+     "en": "To scope",
+     "ar": "يُحدد نطاقه"
+    },
+    "tag_type": "soon"
+   },
+   {
+    "title": {
+     "en": "Attendance reports: daily to annual",
+     "ar": "تقارير الحضور والانصراف: من اليومي إلى السنوي"
+    },
+    "desc": {
+     "en": "Daily, weekly, monthly, quarterly and annual reports of overtime, unexcused and excused absence, sick leave and attendance indicators for every period. Reporting on disciplinary penalties is scoped with Tabuk Steel.",
+     "ar": "تقارير يومية وأسبوعية وشهرية وربع سنوية وسنوية للعمل الإضافي والغياب بعذر وبدون عذر والإجازات المرضية ومؤشرات تقييم الحضور والانصراف لكل فترة. أما التقارير الخاصة بالجزاءات التأديبية فيُحدد نطاقها مع تبوك ستيل."
+    },
+    "tag": {
+     "en": "Included · penalties to scope",
+     "ar": "مشمول · الجزاءات يُحدد نطاقها"
+    },
+    "tag_type": "soon"
+   },
+   {
+    "title": {
+     "en": "Payroll reports by department",
+     "ar": "تقارير مسيرات الرواتب لكل قسم"
+    },
+    "desc": {
+     "en": "Monthly and annual payroll reports in detail, for each department and for all departments together, exportable to Excel.",
+     "ar": "تقارير مسيرات الرواتب الشهرية والسنوية بالتفصيل، لكل قسم ولجميع الأقسام معاً، وقابلة للتصدير إلى Excel."
+    },
+    "tag": {
+     "en": "Included",
+     "ar": "مشمول"
+    },
+    "tag_type": "ok"
+   },
+   {
+    "title": {
+     "en": "Bilingual employee forms and templates",
+     "ar": "نماذج الموظف ثنائية اللغة"
+    },
+    "desc": {
+     "en": "Job offer, work commencement, job description, performance evaluation, advance request, leave requests of every type, custody receipt, flight ticket and fee payment requests, dues settlement, termination notices by clause or resignation, and experience certificate. Every form and report in Arabic and English together. Templates are built with Tabuk Steel during implementation.",
+     "ar": "عرض وظيفي، مباشرة عمل، وصف وظيفي، تقييم أداء، طلب سلفة، طلبات الإجازات بأنواعها، استلام عهدة، طلب حجز تذكرة وطلب سداد رسوم، طلب تسوية مستحقات، إشعارات إنهاء الخدمة حسب البنود أو الاستقالة، وشهادة الخبرة. وكل النماذج والتقارير بالعربية والإنجليزية معاً. وتُبنى القوالب مع تبوك ستيل أثناء التطبيق."
+    },
+    "tag": {
+     "en": "Included · templates built with you",
+     "ar": "مشمول · القوالب تُبنى معكم"
+    },
+    "tag_type": "ok"
+   },
+   {
+    "title": {
+     "en": "Documents attached to the employee card",
+     "ar": "مستندات الموظف مرفقة ببطاقته"
+    },
+    "desc": {
+     "en": "Contracts, IDs, iqamas, visas, certificates and any other document are attached to the employee card, with expiry dates and reminders.",
+     "ar": "العقود والهويات والإقامات والتأشيرات والشهادات وأي مستند آخر تُرفق ببطاقة الموظف، مع تواريخ الانتهاء والتذكيرات."
+    },
+    "tag": {
+     "en": "Included",
+     "ar": "مشمول"
+    },
+    "tag_type": "ok"
+   },
+   {
+    "title": {
+     "en": "Email and announcements to any employee or department",
+     "ar": "رسائل وتعاميم لأي موظف أو قسم"
+    },
+    "desc": {
+     "en": "Announcements and notifications reach any employee, department or the whole company from the platform. Sending emails from inside the system to a chosen group is scoped with Tabuk Steel.",
+     "ar": "تصل الإعلانات والتنبيهات لأي موظف أو قسم أو للشركة كلها من المنصة. أما إرسال الإيميلات من داخل النظام لمجموعة محددة فيُحدد نطاقه مع تبوك ستيل."
+    },
+    "tag": {
+     "en": "Included · email to scope",
+     "ar": "مشمول · البريد يُحدد نطاقه"
+    },
+    "tag_type": "soon"
+   },
+   {
+    "title": {
+     "en": "A personal file and dashboard for every employee",
+     "ar": "ملف ولوحة معلومات لكل موظف"
+    },
+    "desc": {
+     "en": "Under each employee's own login: their forms, reports, evaluations and notifications, plus a dashboard of advances, deductions and balance, leave requests, evaluations, annual leave balance and entitlements, full personal data, and attachments: work commencement, job description, offer, contract, company policy, profession, contract type and expiry, iqama expiry. The warnings and training log is scoped with Tabuk Steel.",
+     "ar": "تحت حساب كل موظف: نماذجه وتقاريره وتقييماته وإشعاراته، ولوحة معلومات فيها السلف والحسميات والرصيد، وطلبات الإجازات والتقييمات، ورصيد الإجازة السنوية والمستحقات، وبياناته الكاملة، ومرفقاته: مباشرة العمل، الوصف الوظيفي، العرض الوظيفي، العقد، سياسة الشركة، المهنة، نوع العقد وتاريخ انتهائه، وتاريخ انتهاء الإقامة. أما سجل الإنذارات والدورات التدريبية فيُحدد نطاقه مع تبوك ستيل."
+    },
+    "tag": {
+     "en": "Included · warnings and training to scope",
+     "ar": "مشمول · الإنذارات والتدريب يُحدد نطاقها"
+    },
+    "tag_type": "soon"
+   },
+   {
+    "title": {
+     "en": "Everything in Arabic and English",
+     "ar": "كل شيء بالعربية والإنجليزية"
+    },
+    "desc": {
+     "en": "The platform, forms, reports and notifications work in Arabic and English together, with full right-to-left support.",
+     "ar": "المنصة والنماذج والتقارير والإشعارات تعمل بالعربية والإنجليزية معاً، مع دعم كامل للكتابة من اليمين إلى اليسار."
+    },
+    "tag": {
+     "en": "Included",
+     "ar": "مشمول"
+    },
+    "tag_type": "ok"
+   },
+   {
+    "title": {
+     "en": "Security and data protection",
+     "ar": "الأمان وحماية البيانات"
+    },
+    "desc": {
+     "en": "Employee data is hosted on Google Cloud in Dammam, Saudi Arabia, encrypted in transit and at rest, with role-based access and two-factor authentication. Bayzat holds ISO/IEC 27001:2022 and SOC 2 Type II certifications and is PDPL compliant.",
+     "ar": "تُستضاف بيانات الموظفين على Google Cloud في الدمام بالسعودية، ومشفرة أثناء النقل والتخزين، مع صلاحيات حسب الدور ومصادقة ثنائية. وتحمل بيزات شهادتي ISO/IEC 27001:2022 وSOC 2 Type II وتلتزم بنظام حماية البيانات الشخصية."
+    },
+    "tag": {
+     "en": "Included",
+     "ar": "مشمول"
+    },
+    "tag_type": "ok"
+   },
+   {
+    "title": {
+     "en": "Saudi government integrations",
+     "ar": "التكامل مع الجهات الحكومية السعودية"
+    },
+    "desc": {
+     "en": "GOSI, Mudad and Muqeem are live native integrations. WPS files, including custom SIF, are generated from payroll. Qiwa will be built natively as soon as it opens to platform integration.",
+     "ar": "التأمينات ومُدد ومقيم تكاملات مباشرة وأصلية، وتُنشأ ملفات حماية الأجور، بما فيها SIF المخصص، من الرواتب. وسيُبنى التكامل مع قوى بشكل أصلي فور إتاحته للتكامل."
+    },
+    "tag": {
+     "en": "Included",
+     "ar": "مشمول"
+    },
+    "tag_type": "ok"
+   }
+  ]
+ },
+ "platform": {
+  "eyebrow": {
+   "en": "Platform tour",
+   "ar": "جولة في المنصة"
+  },
+  "title": {
+   "en": "See what {client}'s teams will use",
+   "ar": "شاهد ما ستستخدمه فرق {client}"
+  },
+  "lead": {
+   "en": "Pick a module to see the real Bayzat screens.",
+   "ar": "اختر وحدة لمشاهدة شاشات بيزات الفعلية."
+  },
+  "hide": [],
+  "optional": [
+   "ats"
+  ],
+  "panels": [
+   {
+    "id": "core",
+    "icon": "◆",
+    "tab": {
+     "en": "Core HR & records",
+     "ar": "الموارد البشرية والسجلات"
+    },
+    "title": {
+     "en": "Core HR and employee records",
+     "ar": "الموارد البشرية الأساسية وسجلات الموظفين"
+    },
+    "desc": {
+     "en": "One record per employee, in Arabic or English, with every document in one place.",
+     "ar": "سجل واحد لكل موظف بالعربية أو الإنجليزية، وكل المستندات في مكان واحد."
+    },
+    "bullets": [
+     {
+      "en": "OCR profile creation from IDs, iqamas and contracts",
+      "ar": "إنشاء الملف تلقائياً (OCR) من الهويات والإقامات والعقود"
+     },
+     {
+      "en": "Document vault with expiry reminders",
+      "ar": "خزنة مستندات مع تنبيهات انتهاء الصلاحية"
+     },
+     {
+      "en": "Letter requests generated from the record",
+      "ar": "طلبات خطابات تُنشأ مباشرة من السجل"
+     },
+     {
+      "en": "Custom fields, custom requests and assets",
+      "ar": "حقول مخصصة وطلبات مخصصة وإدارة الأصول"
+     }
+    ],
+    "shots": [
+     "documents.webp",
+     "letters.webp"
+    ],
+    "two": false
+   },
+   {
+    "id": "pay",
+    "icon": "﷼",
+    "tab": {
+     "en": "Payroll",
+     "ar": "الرواتب"
+    },
+    "title": {
+     "en": "Bayzat Payroll",
+     "ar": "رواتب بيزات"
+    },
+    "desc": {
+     "en": "Built for Saudi Labor Law, with compliance in every run.",
+     "ar": "مبنية على نظام العمل السعودي، مع الامتثال في كل مسير رواتب."
+    },
+    "bullets": [
+     {
+      "en": "GOSI contributions and end-of-service benefits",
+      "ar": "اشتراكات التأمينات (GOSI) ومكافأة نهاية الخدمة"
+     },
+     {
+      "en": "WPS file generation with custom SIF",
+      "ar": "إنشاء ملفات حماية الأجور (WPS) مع SIF مخصص"
+     },
+     {
+      "en": "Salary payments through Mudad",
+      "ar": "صرف الرواتب عبر مُدد"
+     },
+     {
+      "en": "Loans, salary advance, air tickets and expenses",
+      "ar": "القروض والسلف وتذاكر الطيران والمصروفات"
+     }
+    ],
+    "shots": [
+     "payroll.webp"
+    ],
+    "two": false
+   },
+   {
+    "id": "att",
+    "icon": "◷",
+    "tab": {
+     "en": "Attendance & shifts",
+     "ar": "الحضور والورديات"
+    },
+    "title": {
+     "en": "Bayzat Attendance and shift scheduling",
+     "ar": "الحضور وجدولة الورديات في بيزات"
+    },
+    "desc": {
+     "en": "Made for field and shift-based teams across sites.",
+     "ar": "مصممة للفرق الميدانية وفرق الورديات في مختلف المواقع."
+    },
+    "bullets": [
+     {
+      "en": "GPS and facial recognition check-in, geo-fenced",
+      "ar": "تسجيل حضور بالموقع والتعرف على الوجه ضمن نطاق جغرافي"
+     },
+     {
+      "en": "Biometric device sync and kiosk mode",
+      "ar": "ربط أجهزة البصمة ووضع الكشك"
+     },
+     {
+      "en": "Shift planning by location, split shifts",
+      "ar": "تخطيط الورديات حسب الموقع والورديات المقسمة"
+     },
+     {
+      "en": "Automatic overtime, lateness and absence to payroll",
+      "ar": "احتساب تلقائي للعمل الإضافي والتأخير والغياب في الرواتب"
+     }
+    ],
+    "shots": [
+     "attendance.webp",
+     "shifts.webp"
+    ],
+    "two": true
+   },
+   {
+    "id": "ess",
+    "icon": "▣",
+    "tab": {
+     "en": "Self-service app",
+     "ar": "تطبيق الخدمة الذاتية"
+    },
+    "title": {
+     "en": "Employee and manager self-service",
+     "ar": "الخدمة الذاتية للموظف والمدير"
+    },
+    "desc": {
+     "en": "Every request and approval on the Bayzat app (iOS and Android) and the web.",
+     "ar": "كل الطلبات والموافقات على تطبيق بيزات (iOS وAndroid) والويب."
+    },
+    "bullets": [
+     {
+      "en": "Leave requests with Saudi Labor Law balances",
+      "ar": "طلبات الإجازات بأرصدة وفق نظام العمل السعودي"
+     },
+     {
+      "en": "Approvals for managers on the go",
+      "ar": "موافقات المدراء من أي مكان"
+     },
+     {
+      "en": "Payslips, letters and documents",
+      "ar": "قسائم الرواتب والخطابات والمستندات"
+     },
+     {
+      "en": "Announcements and news feed",
+      "ar": "الإعلانات وموجز الأخبار"
+     }
+    ],
+    "shots": [
+     "app.webp",
+     "leave.webp"
+    ],
+    "two": true
+   },
+   {
+    "id": "perf",
+    "icon": "★",
+    "tab": {
+     "en": "Performance & onboarding",
+     "ar": "الأداء والتهيئة"
+    },
+    "title": {
+     "en": "Performance and onboarding",
+     "ar": "إدارة الأداء وتهيئة الموظفين"
+    },
+    "desc": {
+     "en": "180° and 360° performance management is included in Premium, not sold as an add-on.",
+     "ar": "تقييم الأداء 180° و360° مشمول في باقة Premium وليس إضافة مدفوعة."
+    },
+    "bullets": [
+     {
+      "en": "Goals and KPIs with progress tracking",
+      "ar": "الأهداف ومؤشرات الأداء مع تتبع التقدم"
+     },
+     {
+      "en": "360° reviews from managers, peers and employees",
+      "ar": "تقييمات 360° من المدراء والزملاء والموظفين"
+     },
+     {
+      "en": "Recurring 1:1 catch-ups and analytics",
+      "ar": "اجتماعات فردية دورية وتحليلات"
+     },
+     {
+      "en": "Onboarding and offboarding journeys",
+      "ar": "رحلات تهيئة الموظفين وإنهاء خدماتهم"
+     }
+    ],
+    "shots": [
+     "goals.webp",
+     "onboarding.webp"
+    ],
+    "two": false
+   },
+   {
+    "id": "wf",
+    "icon": "⇄",
+    "tab": {
+     "en": "Workflows & Studio",
+     "ar": "سير العمل والاستوديو"
+    },
+    "title": {
+     "en": "Bayzat Workflows and Studio Advanced",
+     "ar": "سير العمل واستوديو بيزات المتقدم"
+    },
+    "desc": {
+     "en": "Automate any HR process, included in every {client} offer.",
+     "ar": "أتمتة أي إجراء في الموارد البشرية، مشمولة في كل عروض {client}."
+    },
+    "bullets": [
+     {
+      "en": "Workflows triggered by hires, salary changes, leave",
+      "ar": "سير عمل يُفعّل عند التعيين أو تغيير الراتب أو الإجازة"
+     },
+     {
+      "en": "Bayzat Service Desk for employee requests",
+      "ar": "مكتب خدمة بيزات لطلبات الموظفين"
+     },
+     {
+      "en": "Task Manager across teams",
+      "ar": "إدارة المهام بين الفرق"
+     },
+     {
+      "en": "100+ APIs and webhooks",
+      "ar": "أكثر من 100 واجهة API وWebhooks"
+     }
+    ],
+    "shots": [
+     "workflows.webp",
+     "workflow-builder.webp"
+    ],
+    "two": true
+   },
+   {
+    "id": "ats",
+    "icon": "✦",
+    "tab": {
+     "en": "Hiring (ATS)",
+     "ar": "التوظيف (ATS)"
+    },
+    "title": {
+     "en": "Hiring Management (ATS)",
+     "ar": "إدارة التوظيف (ATS)"
+    },
+    "desc": {
+     "en": "Optional module. We'll scope it with your team during the demo.",
+     "ar": "وحدة اختيارية. نحدد نطاقها مع فريقكم خلال العرض التوضيحي."
+    },
+    "bullets": [
+     {
+      "en": "AI CV screening, scoring and ranking",
+      "ar": "فرز السير الذاتية وتقييمها وترتيبها بالذكاء الاصطناعي"
+     },
+     {
+      "en": "One-way video interviews",
+      "ar": "مقابلات فيديو مسجلة"
+     },
+     {
+      "en": "Custom hiring flows with e-signed offers",
+      "ar": "مسارات توظيف مخصصة مع عروض عمل بتوقيع إلكتروني"
+     },
+     {
+      "en": "Branded career pages",
+      "ar": "صفحات وظائف بهوية الشركة"
+     }
+    ],
+    "shots": [
+     "hiring.webp",
+     "hiring-screening.webp"
+    ],
+    "two": false
+   }
+  ]
+ },
+ "integrations": {
+  "eyebrow": {
+   "en": "Government integrations",
+   "ar": "التكاملات الحكومية"
+  },
+  "title": {
+   "en": "Saudi compliance, connected",
+   "ar": "امتثال سعودي متصل"
+  },
+  "lead": {
+   "en": "Live native integrations, so HR stops re-keying data between portals.",
+   "ar": "تكاملات مباشرة وأصلية، فلا يحتاج فريق الموارد البشرية لإعادة إدخال البيانات بين المنصات."
+  },
+  "items": [
+   {
+    "logo": "GOSI",
+    "title": {
+     "en": "GOSI",
+     "ar": "التأمينات الاجتماعية"
+    },
+    "desc": {
+     "en": "Contributions calculated in every payroll run.",
+     "ar": "تُحتسب الاشتراكات في كل مسير رواتب."
+    },
+    "tag": {
+     "en": "Live, native",
+     "ar": "مباشر وأصلي"
+    },
+    "tag_type": "ok"
+   },
+   {
+    "logo": "Mudad",
+    "title": {
+     "en": "Mudad",
+     "ar": "مُدد"
+    },
+    "desc": {
+     "en": "Salary payments straight from payroll.",
+     "ar": "صرف الرواتب مباشرة من مسير الرواتب."
+    },
+    "tag": {
+     "en": "Live, native",
+     "ar": "مباشر وأصلي"
+    },
+    "tag_type": "ok"
+   },
+   {
+    "logo": "Muqeem",
+    "title": {
+     "en": "Muqeem",
+     "ar": "مقيم"
+    },
+    "desc": {
+     "en": "Iqama tracking and expiry alerts for non-Saudi staff.",
+     "ar": "متابعة الإقامات وتنبيهات انتهائها للموظفين غير السعوديين."
+    },
+    "tag": {
+     "en": "Live, native",
+     "ar": "مباشر وأصلي"
+    },
+    "tag_type": "ok"
+   },
+   {
+    "logo": "WPS",
+    "title": {
+     "en": "WPS",
+     "ar": "حماية الأجور"
+    },
+    "desc": {
+     "en": "WPS file generation, including custom SIF.",
+     "ar": "إنشاء ملفات حماية الأجور بما فيها SIF المخصص."
+    },
+    "tag": {
+     "en": "Built in",
+     "ar": "مدمج"
+    },
+    "tag_type": "ok"
+   },
+   {
+    "logo": "Nitaqat",
+    "title": {
+     "en": "Saudization & Nitaqat",
+     "ar": "التوطين ونطاقات"
+    },
+    "desc": {
+     "en": "Custom report on the Saudi and non-Saudi mix by unit and location.",
+     "ar": "تقرير مخصص لنسب السعوديين وغير السعوديين حسب الوحدة والموقع."
+    },
+    "tag": {
+     "en": "Built in",
+     "ar": "مدمج"
+    },
+    "tag_type": "ok"
+   },
+   {
+    "logo": "Qiwa",
+    "title": {
+     "en": "Qiwa",
+     "ar": "قوى"
+    },
+    "desc": {
+     "en": "Qiwa is not open to platform integration yet. Bayzat will build it natively as soon as it opens.",
+     "ar": "منصة قوى غير متاحة للتكامل حالياً. ستبنيه بيزات بشكل أصلي فور إتاحته."
+    },
+    "tag": {
+     "en": "Ready when Qiwa opens",
+     "ar": "جاهز عند إتاحة قوى"
+    },
+    "tag_type": "soon"
+   }
+  ]
+ },
+ "bundles": {
+  "recommended": "premium",
+  "eyebrow": {
+   "en": "Recommended bundle",
+   "ar": "الباقة الموصى بها"
+  },
+  "title": {
+   "en": "{bundle} covers your full scope",
+   "ar": "باقة {bundle} تغطي نطاقكم بالكامل"
+  },
+  "lead": {
+   "en": "Pricing is in the price proposal, under Proposal documentation.",
+   "ar": "الأسعار موجودة في العرض المالي ضمن مستندات العرض."
+  },
+  "cmp_eyebrow": {
+   "en": "Bundle comparison",
+   "ar": "مقارنة الباقات"
+  },
+  "cmp_title": {
+   "en": "What's included in each bundle",
+   "ar": "ما تشمله كل باقة"
+  },
+  "cmp_lead": {
+   "en": "Comprehensive, the bundle in Tabuk Steel's price proposal, adds custom requests, 180° and 360° performance, Muqeem and Mudad integration and custom SIF on top of Essential.",
+   "ar": "الباقة الشاملة الواردة في العرض المالي لتبوك ستيل تضيف الطلبات المخصصة وتقييم الأداء 180° و360° والتكامل مع مقيم ومُدد وSIF مخصص فوق الأساسية."
+  },
+  "items": [
+   {
+    "id": "essential",
+    "name": {
+     "en": "Essential",
+     "ar": "الأساسية"
+    },
+    "desc": {
+     "en": "Core HR, employee self-service, payroll, time off, attendance and employee management.",
+     "ar": "الموارد البشرية الأساسية، الخدمة الذاتية، الرواتب، الإجازات، الحضور وإدارة الموظفين."
+    }
+   },
+   {
+    "id": "premium",
+    "name": {
+     "en": "Comprehensive",
+     "ar": "الشاملة"
+    },
+    "desc": {
+     "en": "Everything in Essential, plus custom requests, custom SIF, 180° and 360° performance management, perks and mental health. Includes Muqeem and Mudad integration.",
+     "ar": "كل ما في Essential، بالإضافة إلى الطلبات المخصصة، SIF مخصص، تقييم الأداء 180° و360°، المزايا والصحة النفسية. تشمل التكامل مع مقيم ومُدد."
+    }
+   },
+   {
+    "id": "enterprise",
+    "name": {
+     "en": "Professional",
+     "ar": "الاحترافية"
+    },
+    "desc": {
+     "en": "Everything in Comprehensive, plus Bayzat AI Knowledge Hub, accounting integrations, company surveys and employee engagement.",
+     "ar": "كل ما في الشاملة، بالإضافة إلى مركز المعرفة بالذكاء الاصطناعي، تكاملات المحاسبة، استبيانات الشركة وتفاعل الموظفين."
+    }
+   }
+  ],
+  "comparison": [
+   {
+    "cat": {
+     "en": "Employee records",
+     "ar": "سجلات الموظفين"
+    },
+    "rows": [
+     [
+      {
+       "en": "Employee records",
+       "ar": "سجلات الموظفين"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Asset management",
+       "ar": "إدارة الأصول"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Letter requests",
+       "ar": "طلبات الخطابات"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Custom fields",
+       "ar": "الحقول المخصصة"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Custom requests",
+       "ar": "الطلبات المخصصة"
+      },
+      0,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "cat": {
+     "en": "Self service",
+     "ar": "الخدمة الذاتية"
+    },
+    "rows": [
+     [
+      {
+       "en": "Employee self service",
+       "ar": "الخدمة الذاتية للموظف"
+      },
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "cat": {
+     "en": "Onboarding & offboarding",
+     "ar": "التهيئة وإنهاء الخدمة"
+    },
+    "rows": [
+     [
+      {
+       "en": "Employee onboarding",
+       "ar": "تهيئة الموظفين"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Employee offboarding",
+       "ar": "إنهاء خدمة الموظفين"
+      },
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "cat": {
+     "en": "Knowledge Hub (Bayzat AI)",
+     "ar": "مركز المعرفة (ذكاء بيزات)"
+    },
+    "rows": [
+     [
+      {
+       "en": "Shared spaces",
+       "ar": "المساحات المشتركة"
+      },
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "cat": {
+     "en": "Payroll",
+     "ar": "الرواتب"
+    },
+    "rows": [
+     [
+      {
+       "en": "Payroll management",
+       "ar": "إدارة الرواتب"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "GOSI integration",
+       "ar": "التكامل مع التأمينات"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Employee loans",
+       "ar": "قروض الموظفين"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Air ticket requests",
+       "ar": "طلبات تذاكر الطيران"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Employee expenses",
+       "ar": "مصروفات الموظفين"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Custom SIF",
+       "ar": "SIF مخصص"
+      },
+      0,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Accounting integrations",
+       "ar": "تكاملات المحاسبة"
+      },
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "cat": {
+     "en": "Time off & attendance",
+     "ar": "الإجازات والحضور"
+    },
+    "rows": [
+     [
+      {
+       "en": "Time off",
+       "ar": "الإجازات"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Attendance",
+       "ar": "الحضور"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Attendance regularisation",
+       "ar": "تصحيح الحضور"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Shift scheduler",
+       "ar": "جدولة الورديات"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Kiosk mode",
+       "ar": "وضع الكشك"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Biometric integration",
+       "ar": "ربط أجهزة البصمة"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Time sheets",
+       "ar": "سجلات الوقت"
+      },
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "cat": {
+     "en": "Performance",
+     "ar": "الأداء"
+    },
+    "rows": [
+     [
+      {
+       "en": "180° performance",
+       "ar": "تقييم أداء 180°"
+      },
+      0,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "360° performance",
+       "ar": "تقييم أداء 360°"
+      },
+      0,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "cat": {
+     "en": "Engagement & wellness",
+     "ar": "التفاعل والرفاهية"
+    },
+    "rows": [
+     [
+      {
+       "en": "Announcements",
+       "ar": "الإعلانات"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "News feed",
+       "ar": "موجز الأخبار"
+      },
+      1,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Company survey",
+       "ar": "استبيانات الشركة"
+      },
+      0,
+      0,
+      1
+     ],
+     [
+      {
+       "en": "Engagement",
+       "ar": "تفاعل الموظفين"
+      },
+      0,
+      0,
+      1
+     ],
+     [
+      {
+       "en": "Perks",
+       "ar": "المزايا"
+      },
+      0,
+      1,
+      1
+     ],
+     [
+      {
+       "en": "Mental health",
+       "ar": "الصحة النفسية"
+      },
+      0,
+      1,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "documents": {
+  "eyebrow": {
+   "en": "Submission documents",
+   "ar": "مستندات التقديم"
+  },
+  "title": {
+   "en": "Proposal documentation",
+   "ar": "مستندات العرض"
+  },
+  "lead": {
+   "en": "Every document organized by package. Open in your browser or download.",
+   "ar": "كل المستندات مرتبة حسب الحزمة. افتحها في المتصفح أو حمّلها."
+  },
+  "password_sha256": "401cfcaab534f8cc2c35bf2fb9626a2cededb6b9e0bd973d7da3147cfbe8d50d",
+  "packages": [
+   {
+    "title": {
+     "en": "Administrative documents",
+     "ar": "المستندات الإدارية"
+    },
+    "sub": {
+     "en": "Company registration and compliance",
+     "ar": "تسجيل الشركة والامتثال"
+    },
+    "docs": [
+     {
+      "title": {
+       "en": "Commercial Registration (CR)",
+       "ar": "السجل التجاري"
+      },
+      "file": "bayzat-commercial-registration.pdf"
+     },
+     {
+      "title": {
+       "en": "VAT Certificate",
+       "ar": "شهادة ضريبة القيمة المضافة"
+      },
+      "file": "bayzat-vat-certificate.pdf"
+     },
+     {
+      "title": {
+       "en": "Zakat Certificate",
+       "ar": "شهادة الزكاة"
+      },
+      "file": "bayzat-zakat-certificate.pdf"
+     },
+     {
+      "title": {
+       "en": "Saudization Certificate",
+       "ar": "شهادة السعودة"
+      },
+      "file": "bayzat-saudization-certificate.pdf"
+     },
+     {
+      "title": {
+       "en": "National Address",
+       "ar": "العنوان الوطني"
+      },
+      "file": "bayzat-national-address.pdf"
+     }
+    ]
+   },
+   {
+    "title": {
+     "en": "Technical proposal",
+     "ar": "العرض الفني"
+    },
+    "sub": {
+     "en": "Platform, delivery and security",
+     "ar": "المنصة والتسليم والأمان"
+    },
+    "docs": [
+     {
+      "title": {
+       "en": "Bayzat Overview 2026 (English)",
+       "ar": "نبذة عن بيزات 2026 (إنجليزي)"
+      },
+      "file": "bayzat-overview-2026-en.pdf"
+     },
+     {
+      "title": {
+       "en": "Bayzat Overview 2026 (Arabic)",
+       "ar": "نبذة عن بيزات 2026 (عربي)"
+      },
+      "file": "bayzat-overview-2026-ar.pdf"
+     },
+     {
+      "title": {
+       "en": "ISO 27001 & SOC 2 Certifications",
+       "ar": "شهادات ISO 27001 و SOC 2"
+      },
+      "file": "bayzat-iso27001-soc2-certifications.pdf"
+     },
+     {
+      "title": {
+       "en": "Implementation & Support Plan",
+       "ar": "خطة التطبيق والدعم"
+      },
+      "file": "bayzat-implementation-and-support-plan.pdf"
+     }
+    ]
+   },
+   {
+    "title": {
+     "en": "Commercial proposal",
+     "ar": "العرض المالي"
+    },
+    "sub": {
+     "en": "Bundle, pricing and terms",
+     "ar": "الباقة والأسعار والشروط"
+    },
+    "ask_box": true,
+    "docs": [
+     {
+      "title": {
+       "en": "Price Proposal – 137 employees (English)",
+       "ar": "العرض المالي – 137 موظف (إنجليزي)"
+      },
+      "sub": {
+       "en": "3-year offer · valid until 30 Nov 2026",
+       "ar": "عرض 3 سنوات · ساري حتى 30 نوفمبر 2026"
+      },
+      "file": "bayzat-tabuk-steel-pricing-137-employees-en.pdf"
+     },
+     {
+      "title": {
+       "en": "Price Proposal – 137 employees (Arabic)",
+       "ar": "العرض المالي – 137 موظف (عربي)"
+      },
+      "sub": {
+       "en": "3-year offer · valid until 30 Nov 2026",
+       "ar": "عرض 3 سنوات · ساري حتى 30 نوفمبر 2026"
+      },
+      "file": "bayzat-tabuk-steel-pricing-137-employees-ar.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ "implementation": {
+  "eyebrow": {
+   "en": "Implementation process",
+   "ar": "مراحل التطبيق"
+  },
+  "title": {
+   "en": "From signing to full adoption",
+   "ar": "من التوقيع حتى الاستخدام الكامل"
+  },
+  "lead": {
+   "en": "Two stages, each with a named owner at Bayzat. Data migration, configuration and training are all part of implementation.",
+   "ar": "مرحلتان، لكل منهما مسؤول محدد في بيزات. ترحيل البيانات والإعداد والتدريب كلها جزء من التطبيق."
+  },
+  "journey": [
+   {
+    "en": "Docs collection",
+    "ar": "جمع المستندات"
+   },
+   {
+    "en": "Account configuration",
+    "ar": "إعداد الحساب"
+   },
+   {
+    "en": "Training",
+    "ar": "التدريب"
+   },
+   {
+    "en": "Monitoring",
+    "ar": "المتابعة"
+   },
+   {
+    "en": "Sustained platform usage",
+    "ar": "استخدام مستمر للمنصة"
+   }
+  ],
+  "stages": [
+   {
+    "title": {
+     "en": "Stage 1 · Account configuration",
+     "ar": "المرحلة 1 · إعداد الحساب"
+    },
+    "sub": {
+     "en": "Led by your dedicated Implementation Specialist.",
+     "ar": "يقودها أخصائي التطبيق المخصص لكم."
+    },
+    "steps": [
+     {
+      "dur": {
+       "en": "1–2 days",
+       "ar": "1–2 يوم"
+      },
+      "title": {
+       "en": "Documentation meeting",
+       "ar": "اجتماع المتطلبات"
+      },
+      "desc": {
+       "en": "We learn {client}'s policies and explain every documentation requirement.",
+       "ar": "نتعرف على سياسات {client} ونشرح كل متطلبات المستندات."
+      }
+     },
+     {
+      "dur": {
+       "en": "{client}-led",
+       "ar": "بقيادة {client}"
+      },
+      "title": {
+       "en": "Document collection",
+       "ar": "جمع المستندات"
+      },
+      "desc": {
+       "en": "{client} completes the Bayzat onboarding sheet, with support whenever needed.",
+       "ar": "تعبئ {client} نموذج بيانات بيزات، مع الدعم متى ما احتاجت."
+      }
+     },
+     {
+      "dur": {
+       "en": "1–3 days",
+       "ar": "1–3 أيام"
+      },
+      "title": {
+       "en": "Document review",
+       "ar": "مراجعة المستندات"
+      },
+      "desc": {
+       "en": "Every document checked for accuracy before configuration starts.",
+       "ar": "نتحقق من دقة كل مستند قبل بدء الإعداد."
+      }
+     },
+     {
+      "dur": {
+       "en": "8–10 days",
+       "ar": "8–10 أيام"
+      },
+      "title": {
+       "en": "Account configuration",
+       "ar": "إعداد الحساب"
+      },
+      "desc": {
+       "en": "Your account configured and employee data migrated.",
+       "ar": "إعداد حسابكم وترحيل بيانات الموظفين."
+      }
+     }
+    ]
+   },
+   {
+    "title": {
+     "en": "Stage 2 · Training and adoption",
+     "ar": "المرحلة 2 · التدريب والتبني"
+    },
+    "sub": {
+     "en": "Led by your dedicated Customer Success Manager.",
+     "ar": "يقودها مدير نجاح العملاء المخصص لكم."
+    },
+    "steps": [
+     {
+      "dur": {
+       "en": "4–7 days",
+       "ar": "4–7 أيام"
+      },
+      "title": {
+       "en": "Feature training",
+       "ar": "التدريب على المزايا"
+      },
+      "desc": {
+       "en": "Live sessions on every subscribed feature, in Arabic and English.",
+       "ar": "جلسات مباشرة على كل ميزة مشتركة، بالعربية والإنجليزية."
+      }
+     },
+     {
+      "dur": {
+       "en": "2–3 days",
+       "ar": "2–3 أيام"
+      },
+      "title": {
+       "en": "Employee activation",
+       "ar": "تفعيل الموظفين"
+      },
+      "desc": {
+       "en": "Bayzat rolled out to every {client} employee.",
+       "ar": "إطلاق بيزات لكل موظفي {client}."
+      }
+     },
+     {
+      "dur": {
+       "en": "{client}-led",
+       "ar": "بقيادة {client}"
+      },
+      "title": {
+       "en": "Account adoption",
+       "ar": "تبني الحساب"
+      },
+      "desc": {
+       "en": "Regular contact until every subscribed feature is active.",
+       "ar": "تواصل منتظم حتى تفعيل كل المزايا المشتركة."
+      }
+     },
+     {
+      "dur": {
+       "en": "Ongoing",
+       "ar": "مستمر"
+      },
+      "title": {
+       "en": "Sustained usage",
+       "ar": "الاستخدام المستمر"
+      },
+      "desc": {
+       "en": "Check-ins on new features and help whenever you need it.",
+       "ar": "متابعة دورية للمزايا الجديدة ومساعدة متى احتجتم."
+      }
+     }
+    ]
+   }
+  ],
+  "note": {
+   "en": "Bayzat-led phases add up to about 16 to 25 days, plus the time {client} needs for the onboarding sheet.",
+   "ar": "المراحل التي تقودها بيزات تستغرق نحو 16 إلى 25 يوماً، إضافة إلى الوقت الذي تحتاجه {client} لتعبئة نموذج البيانات."
+  }
+ },
+ "security": {
+  "eyebrow": {
+   "en": "Data hosting & security",
+   "ar": "استضافة البيانات والأمان"
+  },
+  "title": {
+   "en": "Your data, hosted in the Kingdom",
+   "ar": "بياناتكم مستضافة داخل المملكة"
+  },
+  "lead": {
+   "en": "{client}'s data is stored on Google Cloud in Dammam, Saudi Arabia. Bayzat is PDPL compliant.",
+   "ar": "تُحفظ بيانات {client} على Google Cloud في الدمام بالسعودية. بيزات ملتزمة بنظام حماية البيانات الشخصية (PDPL)."
+  },
+  "hosted": {
+   "en": "📍 Google Cloud · Dammam, KSA",
+   "ar": "📍 Google Cloud · الدمام، السعودية"
+  },
+  "image": "security.webp",
+  "items": [
+   {
+    "b": "ISO 27001:2022",
+    "s": {
+     "en": "Certified ISMS, verified by AssuranceLab",
+     "ar": "نظام إدارة أمن معلومات معتمد من AssuranceLab"
+    }
+   },
+   {
+    "b": "SOC 2 Type II",
+    "s": {
+     "en": "Audited over time, not point-in-time",
+     "ar": "تدقيق على فترة زمنية وليس لحظياً"
+    }
+   },
+   {
+    "b": {
+     "en": "Encryption",
+     "ar": "التشفير"
+    },
+    "s": {
+     "en": "In transit and at rest",
+     "ar": "أثناء النقل والتخزين"
+    }
+   },
+   {
+    "b": {
+     "en": "Access control",
+     "ar": "التحكم بالوصول"
+    },
+    "s": {
+     "en": "Role-based access and two-factor login",
+     "ar": "صلاحيات حسب الدور وتسجيل دخول ثنائي"
+    }
+   },
+   {
+    "b": {
+     "en": "99.9% uptime",
+     "ar": "توافر 99.9%"
+    },
+    "s": {
+     "en": "24/7 on-call reliability team",
+     "ar": "فريق موثوقية على مدار الساعة"
+    }
+   },
+   {
+    "b": {
+     "en": "Tested yearly",
+     "ar": "اختبار سنوي"
+    },
+    "s": {
+     "en": "External penetration tests, 30-day recovery",
+     "ar": "اختبارات اختراق خارجية، واستعادة خلال 30 يوماً"
+    }
+   }
+  ]
+ },
+ "support": {
+  "eyebrow": {
+   "en": "Support & account management",
+   "ar": "الدعم وإدارة الحساب"
+  },
+  "title": {
+   "en": "A named team at every stage",
+   "ar": "فريق محدد في كل مرحلة"
+  },
+  "items": [
+   {
+    "title": {
+     "en": "Implementation Specialist",
+     "ar": "أخصائي التطبيق"
+    },
+    "desc": {
+     "en": "Runs documentation, review and account configuration.",
+     "ar": "يتولى المستندات والمراجعة وإعداد الحساب."
+    }
+   },
+   {
+    "title": {
+     "en": "Customer Success Manager",
+     "ar": "مدير نجاح العملاء"
+    },
+    "desc": {
+     "en": "Leads training and adoption, then stays your day-to-day contact.",
+     "ar": "يقود التدريب والتبني، ثم يبقى جهة تواصلكم اليومية."
+    }
+   },
+   {
+    "title": {
+     "en": "Technical specialist",
+     "ar": "أخصائي تقني"
+    },
+    "desc": {
+     "en": "A dedicated tech specialist for configuration changes.",
+     "ar": "أخصائي تقني مخصص لتعديلات الإعداد."
+    }
+   },
+   {
+    "title": {
+     "en": "Support, your way",
+     "ar": "دعم بالطريقة التي تناسبكم"
+    },
+    "desc": {
+     "en": "Phone, WhatsApp, email and live chat, from a team based in KSA.",
+     "ar": "هاتف وواتساب وبريد ومحادثة مباشرة، من فريق داخل السعودية."
+    }
+   }
+  ]
+ },
+ "contact": {
+  "title": {
+   "en": "Have questions? Let's talk.",
+   "ar": "لديكم أسئلة؟ لنتحدث."
+  },
+  "text": {
+   "en": "Book a live demo and we'll walk Tabuk Steel's HR, finance and procurement teams through the platform and the pricing.",
+   "ar": "احجزوا عرضاً توضيحياً مباشراً وسنستعرض مع فرق الموارد البشرية والمالية والمشتريات في تبوك ستيل المنصة والأسعار."
+  },
+  "name": {
+   "en": "Ragheed AL Madani",
+   "ar": "رغيد المدني"
+  },
+  "role": {
+   "en": "Exec Commercial Technology Sales Manager, Bayzat",
+   "ar": "مدير تنفيذي لمبيعات التقنية التجارية، بيزات"
+  },
+  "phone": "+966544441389",
+  "email": "ragheed@bayzat.com",
+  "booking_url": "https://calendar.app.google/7rtP3sbtRo3BrwBZ6"
+ },
+ "footer": {
+  "scope": {
+   "en": "Cloud HR & payroll",
+   "ar": "الموارد البشرية والرواتب السحابية"
+  }
+ }
+}</script>
+
+<script>
+(function () {
+  "use strict";
+  const C = JSON.parse(document.getElementById('proposal-config').textContent);
+  const LOCK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  const CAL_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+  const STAR = c => `<svg class="star" style="${c.s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="${c.f}" d="M12 0c.7 6.6 5.4 11.3 12 12-6.6.7-11.3 5.4-12 12-.7-6.6-5.4-11.3-12-12C6.6 11.3 11.3 6.6 12 0z"/></svg>`;
+
+  // ---------- language ----------
+  let lang = (function () {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q === 'ar' || q === 'en') return q;
+    try { const s = localStorage.getItem('bz-proposal-lang'); if (s === 'ar' || s === 'en') return s; } catch (e) {}
+    return (C.meta && C.meta.default_lang) || 'en';
+  })();
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const raw = v => (v == null ? '' : (typeof v === 'object' && !Array.isArray(v)) ? (v[lang] != null && v[lang] !== '' ? v[lang] : (v.en != null ? v.en : '')) : v);
+  const recBundle = () => (C.bundles.items.find(b => b.id === C.bundles.recommended) || C.bundles.items[0] || {});
+  const vars = () => ({ client: raw(C.client.short), bundle: raw(recBundle().name), count: (C.requirements.items || []).length, submitted: raw(C.meta.submitted) });
+  const t = v => String(raw(v)).replace(/\{(client|bundle|count|submitted)\}/g, (m, k) => vars()[k]);
+  const T = v => esc(t(v));   // translated + escaped
+  const ui = k => T(C.ui[k]);
+  const arrow = () => lang === 'ar' ? '←' : '→';
+  const bookHref = () => C.contact.booking_url || (C.contact.email ? 'mailto:' + C.contact.email + '?subject=' + encodeURIComponent(t(C.client.short) + ' x Bayzat – demo request') : '#contact');
+  const bookAttrs = () => C.contact.booking_url ? ' target="_blank" rel="noopener"' : '';
+  const head = (s, center = true) => `<div class="${center ? 'center ' : ''}reveal"><span class="eyebrow">${T(s.eyebrow)}</span><h2 class="title">${T(s.title)}</h2>${s.lead ? `<p class="lead">${T(s.lead)}</p>` : ''}</div>`;
+  const facts = arr => `<div class="facts">${(arr || []).map(f => `<div class="fact"><b>${T(f.b)}</b><span>${T(f.s)}</span></div>`).join('')}</div>`;
+  const tagCls = x => x === 'opt' ? 'tag opt' : x === 'soon' ? 'tag soon' : 'tag';
+
+  // ---------- sections ----------
+  function nav() {
+    const links = ['partnership', 'requirements', 'platform', 'documents', 'implementation', 'security'];
+    return `<header class="nav" id="top"><div class="wrap">
+      <a class="brand" href="#top" aria-label="Bayzat × ${esc(t(C.client.short))}"><img class="bz" src="bayzat-logo-purple.png" alt="Bayzat"><span class="x">×</span><img class="ap" src="${esc(C.client.logo)}" alt="${esc(t(C.client.short))}"></a>
+      <nav aria-label="Sections">${links.map(id => `<a href="#${id}">${T(C.ui.nav[id])}</a>`).join('')}</nav>
+      <button class="langbtn" type="button" id="langBtn" lang="${lang === 'ar' ? 'en' : 'ar'}">${ui('lang_switch')}</button>
+      <a class="btn btn-primary btn-sm" href="${esc(bookHref())}"${bookAttrs()}>${ui('book_demo')}</a>
+    </div></header>`;
+  }
+
+  function hero() {
+    const h = C.hero;
+    const toc = (C.toc || []).map((x, i) => `<li><a href="#${x.id}"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="lb">${T(x.label)}</span><span class="ar" aria-hidden="true">${arrow()}</span></a></li>`).join('');
+    return `<section class="hero">
+      ${STAR({ s: 'inset-inline-end:6%;top:120px;width:46px', f: '#FF9B14' })}${STAR({ s: 'inset-inline-start:3%;bottom:70px;width:26px', f: '#E8388F' })}
+      <div class="wrap"><div class="grid"><div>
+        <span class="eyebrow">${lang === 'ar' ? 'بوابة العرض' : 'Proposal portal'} · ${T(C.meta.submitted)}</span>
+        <h1><span>${ui('bayzat_name')}</span> × ${esc(t(C.client.short))}</h1>
+        <p class="kicker">${T(h.kicker)}</p>
+        <p class="sub">${T(h.sub)}</p>
+        <div class="ctas"><a class="btn btn-primary" href="#documents">${ui('view_docs')}</a><a class="btn btn-ghost" href="${esc(bookHref())}"${bookAttrs()}>${ui('book_meeting')}</a></div>
+        <nav class="toc" aria-label="${ui('contents')}"><p class="toc-h">${ui('contents')}</p><ol>${toc}</ol></nav>
+      </div><div class="shot"><img src="${esc(h.image)}" alt="Bayzat on web and mobile" width="1135" height="693"></div></div>
+      <div class="stats">${h.stats.map(s => `<div class="stat"><i class="live" aria-hidden="true"></i><b>${T(s.b)}</b><span>${T(s.s)}</span></div>`).join('')}</div>
+      </div></section>`;
+  }
+
+  function partnership() {
+    const p = C.partnership, c = C.client;
+    return `<section id="partnership"><div class="wrap">${head(p)}
+      <div class="pair">
+        <article class="card pcard reveal"><header><img src="bayzat-logo-purple.png" alt="Bayzat"><span class="eyebrow">${ui('your_partner')}</span></header><h3>${ui('bayzat_name')}</h3><p>${T(p.bayzat_about)}</p>${facts(p.bayzat_facts)}</article>
+        <article class="card pcard reveal"><header><img class="ap" src="${esc(c.logo)}" alt="${esc(t(c.short))}"><span class="eyebrow">${ui('our_client')}</span></header><h3>${T(c.name)}</h3><p>${T(c.about)}</p>${facts(c.facts)}</article>
+      </div></div></section>`;
+  }
+
+  function requirements() {
+    const r = C.requirements;
+    if (!r.items || !r.items.length) return '';
+    return `<section id="requirements" style="background:#fff"><div class="wrap">${head(r)}
+      <div class="reqs">${r.items.map((x, i) => `<div class="req reveal"><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${T(x.title)}</h3><p>${T(x.desc)}</p>${x.tag ? `<span class="${tagCls(x.tag_type)}">${T(x.tag)}</span>` : ''}</div>`).join('')}</div>
+      </div></section>`;
+  }
+
+  function platform() {
+    const p = C.platform, hide = p.hide || [], opt = p.optional || [];
+    const panels = p.panels.filter(x => !hide.includes(x.id));
+    const tabs = panels.map((x, i) => `<button class="tab" role="tab" id="t-${x.id}" aria-controls="p-${x.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}><span class="ic">${esc(x.icon)}</span>${opt.includes(x.id) ? `<span>${T(x.tab)}<small>${ui('optional_module')}</small></span>` : T(x.tab)}</button>`).join('');
+    const pans = panels.map((x, i) => `<div class="panel" role="tabpanel" id="p-${x.id}" aria-labelledby="t-${x.id}"${i ? ' hidden' : ''}><h3>${T(x.title)}</h3><p>${T(x.desc)}</p><ul>${x.bullets.map(b => `<li>${T(b)}</li>`).join('')}</ul><div class="shots${x.two ? ' two' : ''}">${(x.shots || []).map(s => `<img src="${esc(s)}" alt="${T(x.title)}" loading="lazy">`).join('')}</div></div>`).join('');
+    return `<section id="platform"><div class="wrap">${head(p)}<div class="tour reveal"><div class="tabs" role="tablist" aria-label="Bayzat modules">${tabs}</div><div>${pans}</div></div></div></section>`;
+  }
+
+  function integrations() {
+    const g = C.integrations;
+    return `<section id="integrations" style="background:#fff"><div class="wrap">${head(g)}
+      <div class="gov">${g.items.map(x => `<div class="card reveal"><div class="logo">${esc(x.logo)}</div><div><h3>${T(x.title)}</h3><p>${T(x.desc)}</p><span class="${tagCls(x.tag_type)}">${T(x.tag)}</span></div></div>`).join('')}</div>
+      </div></section>`;
+  }
+
+  function bundles() {
+    const b = C.bundles, items = b.items, selIdx = items.findIndex(x => x.id === b.recommended);
+    const cards = items.map((x, i) => `<div class="bundle${i === selIdx ? ' sel' : ''} reveal">${i === selIdx ? `<span class="badge">${ui('recommended_for')}</span>` : ''}<h3>${T(x.name)}</h3><p>${T(x.desc)}</p></div>`).join('');
+    const total = b.comparison.reduce((n, g) => n + g.rows.length, 0);
+    const cnt = i => b.comparison.reduce((n, g) => n + g.rows.filter(r => r[i + 1]).length, 0);
+    const mark = v => v ? `<i class="ok" aria-label="${ui('included')}">✓</i>` : `<i class="na" aria-label="${ui('not_included')}">—</i>`;
+    const sc = i => i === selIdx ? ' class="sel"' : '';
+    const th = items.map((x, i) => `<th scope="col"${sc(i)}>${i === selIdx ? `<span class="pick">${ui('recommended_for')}</span>` : ''}<b>${T(x.name)}</b><small>${esc(t(C.ui.features_count).replace('{n}', cnt(i)).replace('{total}', total))}</small></th>`).join('');
+    const body = b.comparison.map(g => `<tr class="grp"><td>${T(g.cat)}</td>${items.map((x, i) => `<td${sc(i)}></td>`).join('')}</tr>` + g.rows.map(r => `<tr><td>${T(r[0])}</td>${items.map((x, i) => `<td${sc(i)}>${mark(r[i + 1])}</td>`).join('')}</tr>`).join('')).join('');
+    return `<section id="bundle"><div class="wrap">${head(b)}<div class="bundles">${cards}</div>
+      <details class="cmpdrop reveal" id="bundle-comparison"><summary>${ui('see_comparison')}</summary><div class="cmpcard">
+        <div class="cmphead"><div><span class="eyebrow">${T(b.cmp_eyebrow)}</span><h3>${T(b.cmp_title)}</h3><p>${T(b.cmp_lead)}</p></div>
+        <div class="legend"><span><i class="ok">✓</i> ${ui('included')}</span><span><i class="na">—</i> ${ui('not_included')}</span></div></div>
+        <div class="tblwrap"><table class="ctbl"><thead><tr><th scope="col">${ui('feature')}</th>${th}</tr></thead><tbody>${body}</tbody></table></div>
+      </div></details></div></section>`;
+  }
+
+  function documents() {
+    const d = C.documents;
+    const doc = x => `<div class="doc"><div class="ico">PDF</div><div class="t"><b>${T(x.title)}</b>${x.sub ? `<span>${T(x.sub)}</span>` : ''}</div><div class="acts"><a href="${esc(x.file)}" target="_blank" rel="noopener">${ui('open')}</a><a class="dl" href="${esc(x.file)}" download>${ui('download')}</a></div></div>`;
+    const ask = `<div class="askB"><span class="ic">${CAL_SVG}</span><p><b>${ui('ask_title')}</b>${ui('ask_text')}<br><a href="${esc(bookHref())}"${bookAttrs()}>${ui('ask_link')}</a></p></div>`;
+    const pk = d.packages.filter(p => (p.docs && p.docs.length) || p.ask_box);
+    return `<section id="documents" style="background:#fff"><div class="wrap"><div class="center reveal"><span class="eyebrow">${T(d.eyebrow)}</span><h2 class="title">${T(d.title)}</h2><p class="lead">${T(d.lead)}</p>${d.password_sha256 ? `<span class="lockline">${LOCK_SVG} ${ui('pw_lock')}</span>` : ''}</div>
+      <div class="pkgs">${pk.map(p => `<div class="pkg reveal"><header><h3>${T(p.title)}</h3><span>${T(p.sub)}</span></header>${(p.docs || []).map(doc).join('')}${p.ask_box ? ask : ''}</div>`).join('')}</div>
+      </div></section>`;
+  }
+
+  function implementation() {
+    const m = C.implementation;
+    const j = m.journey.map(x => `<span>${T(x)}</span>`).join(`<em>${arrow()}</em>`);
+    const st = m.stages.map(s => `<div class="stage reveal"><h3>${T(s.title)}</h3><p>${T(s.sub)}</p><div class="steps">${s.steps.map((x, i) => `<div class="step"><span class="dot">${i + 1}</span><div class="body"><span class="dur">${T(x.dur)}</span><b>${T(x.title)}</b><p>${T(x.desc)}</p></div></div>`).join('')}</div></div>`).join('');
+    return `<section id="implementation"><div class="wrap">${head(m)}<div class="journey reveal">${j}</div><div class="stages">${st}</div>${m.note ? `<p class="note reveal">${T(m.note)}</p>` : ''}</div></section>`;
+  }
+
+  function security() {
+    const s = C.security;
+    return `<section id="security" style="background:#fff"><div class="wrap sec"><div class="reveal"><span class="eyebrow">${T(s.eyebrow)}</span><h2 class="title">${T(s.title)}</h2><p class="lead">${T(s.lead)}</p><span class="hosted">${T(s.hosted)}</span>
+      <div class="secgrid">${s.items.map(x => `<div><b>${T(x.b)}</b><span>${T(x.s)}</span></div>`).join('')}</div></div>
+      <div class="reveal"><img src="${esc(s.image)}" alt="Bayzat security certifications"></div></div></section>`;
+  }
+
+  function support() {
+    const s = C.support;
+    return `<section id="support"><div class="wrap">${head(s)}<div class="support">${s.items.map(x => `<div class="card reveal"><h3>${T(x.title)}</h3><p>${T(x.desc)}</p></div>`).join('')}</div></div></section>`;
+  }
+
+  function contact() {
+    const c = C.contact;
+    const phone = c.phone ? `<a href="tel:${esc(c.phone.replace(/\s/g, ''))}">${esc(fmtPhone(c.phone))}</a>` : '';
+    const mail = c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : '';
+    return `<section id="contact" style="padding-top:0"><div class="wrap"><div class="cta reveal"><div>
+      <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#fff">${ui('next_step')}</span><h2>${T(c.title)}</h2><p>${T(c.text)}</p>
+      <div style="margin-top:24px"><a class="btn btn-primary" href="${esc(bookHref())}"${bookAttrs()}>${ui('book_meeting')}</a></div></div>
+      <div class="contact"><b>${T(c.name)}</b><span>${T(c.role)}</span>${phone}${mail}</div></div></div></section>`;
+  }
+  function fmtPhone(p) { const d = p.replace(/[^\d+]/g, ''); const m = d.match(/^\+966(\d{2})(\d{3})(\d{4})$/); return m ? `+966 ${m[1]} ${m[2]} ${m[3]}` : p; }
+
+  function footer() {
+    const c = C.client;
+    return `<footer><div class="wrap"><div class="cols">
+      <div><img src="bayzat-logo-white.png" alt="Bayzat"><p>${ui('bayzat_about_footer')}</p><p style="margin-top:10px"><a href="https://www.bayzat.com/ksa" target="_blank" rel="noopener">www.bayzat.com/ksa</a></p></div>
+      <div><h4>${ui('prepared_for')}</h4><p style="color:#fff;font-weight:700">${T(c.name)} (${esc(t(c.short))})</p>${c.website ? `<p style="margin-top:6px"><a href="${esc(c.website)}" target="_blank" rel="noopener">${esc(c.website.replace(/^https?:\/\//, ''))}</a></p>` : ''}</div>
+      <div><h4>${ui('proposal_info')}</h4><dl><dt>${ui('scope')}</dt><dd>${T(C.footer.scope)}</dd><dt>${ui('bundle')}</dt><dd>${T(recBundle().name)}</dd><dt>${ui('submitted')}</dt><dd>${T(C.meta.submitted)}</dd></dl></div>
+    </div><div class="bottom"><span>${ui('rights')}</span><b>${ui('prepared_exclusively')}</b></div></div></footer>`;
+  }
+
+  // ---------- render ----------
+  function render(keepScroll) {
+    const y = window.scrollY;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t(C.meta.title);
+    const md = document.querySelector('meta[name=description]'); if (md) md.content = t(C.meta.description);
+    document.getElementById('app').innerHTML = nav() + '<main>' + hero() + partnership() + requirements() + platform() + integrations() + bundles() + documents() + implementation() + security() + support() + contact() + '</main>' + footer();
+    // dialog labels
+    document.getElementById('pwTitle').textContent = t(C.ui.pw_title);
+    document.getElementById('pwSub').textContent = t(C.ui.pw_sub);
+    document.getElementById('pwLabel').textContent = t(C.ui.pw_label);
+    document.getElementById('pwCancel').textContent = t(C.ui.pw_cancel);
+    document.getElementById('pwSubmit').textContent = t(C.ui.pw_unlock);
+    // drop nav / contents links to sections that aren't rendered (e.g. no requirements yet)
+    document.querySelectorAll('.nav nav a[href^="#"], .toc li').forEach(el => {
+      const a = el.tagName === 'A' ? el : el.querySelector('a'); const id = a && a.getAttribute('href').slice(1);
+      if (id && !document.getElementById(id)) el.remove();
+    });
+    document.querySelectorAll('.toc .no').forEach((n, i) => n.textContent = String(i + 1).padStart(2, '0'));
+    wire(keepScroll);
+    if (keepScroll) window.scrollTo({ top: y, behavior: 'instant' });
+  }
+
+  function wire(skipReveal) {
+    document.querySelectorAll('img.ap').forEach(img => {
+      const fb = () => { const s = document.createElement('b'); s.className = 'apfallback'; s.textContent = t(C.client.short); img.replaceWith(s); };
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) fb(); else img.addEventListener('error', fb);
+    });
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      try { localStorage.setItem('bz-proposal-lang', lang); } catch (e) {}
+      render(true);
+    });
+    const nav = document.querySelector('.nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+    onScroll(); window.onscroll = onScroll;
+
+    const tabs = [...document.querySelectorAll('[role=tab]')];
+    function select(tb, focus) {
+      tabs.forEach(x => {
+        const on = x === tb; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        const p = document.getElementById(x.getAttribute('aria-controls'));
+        p.hidden = !on; if (on) { p.classList.remove('fadein'); void p.offsetWidth; p.classList.add('fadein'); }
+      });
+      if (focus) tb.focus();
+    }
+    tabs.forEach((tb, i) => {
+      tb.addEventListener('click', () => select(tb));
+      tb.addEventListener('keydown', e => {
+        const k = e.key, rtl = lang === 'ar'; let j = null;
+        if (k === 'ArrowDown' || k === (rtl ? 'ArrowLeft' : 'ArrowRight')) j = (i + 1) % tabs.length;
+        if (k === 'ArrowUp' || k === (rtl ? 'ArrowRight' : 'ArrowLeft')) j = (i - 1 + tabs.length) % tabs.length;
+        if (k === 'Home') j = 0; if (k === 'End') j = tabs.length - 1;
+        if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+      });
+    });
+
+    const els = document.querySelectorAll('.reveal');
+    if (skipReveal || !('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    els.forEach(el => io.observe(el));
+  }
+
+  // ---------- document password (client-side gate; asked again after refresh) ----------
+  let unlocked = !C.documents.password_sha256, pending = null;
+  const dlg = document.getElementById('pwDialog'), form = document.getElementById('pwForm');
+  const input = document.getElementById('pwInput'), err = document.getElementById('pwErr');
+  const sha256 = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const close = () => { dlg.close ? dlg.close() : dlg.removeAttribute('open'); pending = null; };
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('.pkg a[href]');
+    if (!a || unlocked) return;
+    e.preventDefault(); pending = a; form.reset(); err.textContent = ''; input.classList.remove('bad');
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    setTimeout(() => input.focus(), 50);
+  });
+  document.getElementById('pwCancel').addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (await sha256(input.value.trim()) === C.documents.password_sha256) {
+      unlocked = true; const target = pending; close(); if (target) target.click();
+    } else { err.textContent = t(C.ui.pw_wrong); input.classList.add('bad'); input.select(); }
+  });
+
+  render(false);
+})();
+</script>
+</body>
+</html>
